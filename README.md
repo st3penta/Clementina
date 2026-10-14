@@ -1,6 +1,6 @@
 # Clementina
 
-A mobile-first, single-page React app built with Vite and TypeScript.
+A mobile-first wedding page for Clem and Tina, built with Vite and TypeScript.
 
 ## Development
 

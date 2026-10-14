@@ -8,13 +8,14 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
-  --color-background: #f8f8f3;
-  --color-surface: #fff;
-  --color-ink: #1e2b25;
-  --color-muted: #59655e;
-  --color-accent: #276b4d;
-  --color-accent-dark: #1d523a;
-  --color-line: #dfe5dd;
+  --color-background: #fff8ed;
+  --color-surface: #fffdf8;
+  --color-ink: #3b2a20;
+  --color-muted: #735e50;
+  --color-accent: #de6d2d;
+  --color-accent-dark: #9c451c;
+  --color-line: #eedbc4;
+  --color-highlight: #ffecd3;
 }
 
 * {
@@ -37,7 +38,6 @@ body {
 
 h1,
 h2,
-h3,
 p {
   margin: 0;
 }
@@ -47,7 +47,7 @@ a {
 }
 
 :focus-visible {
-  outline: 3px solid #bd5d32;
+  outline: 3px solid var(--color-accent-dark);
   outline-offset: 3px;
 }
 
