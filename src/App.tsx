@@ -15,18 +15,41 @@ function App() {
         Skip to content
       </a>
       <header className="site-header">
-        <a className="brand" href="#location">
-          Clementina <span aria-hidden="true">🍊</span>
-        </a>
-        <nav className="site-nav" aria-label="Main navigation">
-          <ul>
-            {navigation.map(({ id, label }) => (
-              <li key={id}>
-                <a href={`#${id}`}>{label}</a>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <div className="header-bar content-width">
+          <a className="brand" href="#location">
+            Clementina <span aria-hidden="true">🍊</span>
+          </a>
+          <details className="site-menu">
+            <summary className="menu-toggle" aria-controls="primary-navigation">
+              <span className="hamburger-icon" aria-hidden="true">
+                <span />
+                <span />
+                <span />
+              </span>
+              <span>Menu</span>
+            </summary>
+            <nav
+              className="site-nav"
+              id="primary-navigation"
+              aria-label="Main navigation"
+            >
+              <ul>
+                {navigation.map(({ id, label }) => (
+                  <li key={id}>
+                    <a
+                      href={`#${id}`}
+                      onClick={(event) =>
+                        event.currentTarget.closest('details')?.removeAttribute('open')
+                      }
+                    >
+                      {label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </details>
+        </div>
       </header>
 
       <main id="main-content" tabIndex={-1}>
