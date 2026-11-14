@@ -20,7 +20,7 @@
   z-index: 10;
   padding: 0.5rem 1rem;
   border-bottom: 1px solid var(--color-line);
-  background: rgb(255 248 237 / 96%);
+  background: rgb(253 248 246 / 96%);
   backdrop-filter: blur(12px);
 }
 
@@ -102,7 +102,7 @@
   border: 1px solid var(--color-line);
   border-radius: 1rem;
   background: var(--color-surface);
-  box-shadow: 0 1rem 2.5rem rgb(59 42 32 / 14%);
+  box-shadow: 0 1rem 2.5rem rgb(67 36 46 / 14%);
 }
 
 .site-menu[open] .site-nav {
@@ -145,7 +145,7 @@
 
 .hero-section {
   min-height: calc(78svh - 5.5rem);
-  background: linear-gradient(135deg, var(--color-background) 15%, #ffe2bd 100%);
+  background: linear-gradient(135deg, var(--color-background) 15%, var(--color-rose-tint) 100%);
 }
 
 .eyebrow {
@@ -231,25 +231,28 @@
 }
 
 .programme-section {
-  background: #fff0dc;
+  background: var(--color-sage-tint);
 }
 
 .rsvp-section {
-  background: #f8eddf;
+  background: var(--color-rose-tint);
 }
 
-.gift-section,
-.photos-section {
+.gift-section {
   background: var(--color-surface);
 }
 
+.photos-section {
+  background: var(--color-rose-tint);
+}
+
 .details-section {
-  background: #fff0dc;
+  background: var(--color-sage-tint);
 }
 
 .thanks-section {
   text-align: center;
-  background: linear-gradient(315deg, var(--color-background) 15%, #ffe2bd 100%);
+  background: linear-gradient(315deg, var(--color-background) 15%, var(--color-rose-tint) 100%);
 }
 
 .thanks-section .section-copy {

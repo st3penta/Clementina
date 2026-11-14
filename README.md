@@ -1,6 +1,6 @@
-# Clementina
+# Valentina & Clément
 
-A mobile-first wedding page for Clem and Tina, built with Vite and TypeScript.
+A mobile-first wedding page for Valentina and Clément, built with Vite and TypeScript.
 
 ## Development
 

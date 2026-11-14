@@ -8,14 +8,16 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
-  --color-background: #fff8ed;
-  --color-surface: #fffdf8;
-  --color-ink: #3b2a20;
-  --color-muted: #735e50;
-  --color-accent: #de6d2d;
-  --color-accent-dark: #9c451c;
-  --color-line: #eedbc4;
-  --color-highlight: #ffecd3;
+  --color-background: #fdf8f6;
+  --color-surface: #fffdfc;
+  --color-ink: #43242e;
+  --color-muted: #7d5a66;
+  --color-accent: #c26a7a;
+  --color-accent-dark: #923d51;
+  --color-line: #eed7dc;
+  --color-highlight: #ffe9ee;
+  --color-rose-tint: #fae9ee;
+  --color-sage-tint: #e9efe7;
 }
 
 * {

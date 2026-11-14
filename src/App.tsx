@@ -43,7 +43,7 @@ function App() {
       <header className="site-header">
         <div className="header-bar content-width">
           <a className="brand" href="#home">
-            Valentina &amp; Clément <span aria-hidden="true">🍊</span>
+            Valentina &amp; Clément <span aria-hidden="true">🤍</span>
           </a>
           <details className="site-menu">
             <summary className="menu-toggle" aria-controls="primary-navigation">
@@ -253,7 +253,7 @@ function App() {
       <footer className="site-footer">
         <div className="content-width footer-content">
           <a className="brand footer-brand" href="#home">
-            Valentina &amp; Clément <span aria-hidden="true">🍊</span>
+            Valentina &amp; Clément <span aria-hidden="true">🤍</span>
           </a>
           <a className="back-to-top" href="#home">
             Torna su ↑
