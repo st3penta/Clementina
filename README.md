@@ -12,6 +12,15 @@ docker compose up --build
 
 Open <http://localhost:5173>. Source files are mounted for live reload.
 
+### Without Docker
+
+Requires Node.js 22+ on the host.
+
+```sh
+npm install
+npm run dev
+```
+
 ## Build
 
 ```sh
