@@ -130,7 +130,8 @@
 
 .section {
   padding: clamp(4rem, 14vw, 7rem) 1rem;
-  scroll-margin-top: 7rem;
+  /* Header is ~3.8rem (1rem padding + 2.75rem bar + border); leave a small gap below it. */
+  scroll-margin-top: 4.25rem;
 }
 
 .content-width {
@@ -448,7 +449,6 @@
 
   .section {
     padding: 7rem 2rem;
-    scroll-margin-top: 5.5rem;
   }
 
   .hero-section {
