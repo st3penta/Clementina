@@ -1,22 +1,30 @@
 import './App.css'
 
 const navigation = [
-  { id: 'location', label: 'Location' },
-  { id: 'stay', label: 'Stay' },
-  { id: 'directions', label: 'Directions' },
+  { id: 'programma', label: 'Programma' },
   { id: 'rsvp', label: 'RSVP' },
-  { id: 'photos', label: 'Photo upload' },
+  { id: 'regalo', label: 'Regalo' },
+  { id: 'foto', label: 'Foto' },
+  { id: 'dettagli', label: 'Dettagli' },
 ] as const
+
+const programme = [
+  { time: 'Ore [???]', title: 'Cerimonia civile' },
+  { time: 'Ore [???]', title: 'Cocktail/Aperitivo' },
+  { time: 'Ore [???]', title: 'Pranzo' },
+  { time: 'Ore [???]', title: 'Taglio della torta' },
+  { time: 'Ore [???]', title: 'Party' },
+]
 
 function App() {
   return (
     <>
       <a className="skip-link" href="#main-content">
-        Skip to content
+        Salta al contenuto
       </a>
       <header className="site-header">
         <div className="header-bar content-width">
-          <a className="brand" href="#location">
+          <a className="brand" href="#home">
             Clementina <span aria-hidden="true">🍊</span>
           </a>
           <details className="site-menu">
@@ -31,7 +39,7 @@ function App() {
             <nav
               className="site-nav"
               id="primary-navigation"
-              aria-label="Main navigation"
+              aria-label="Navigazione principale"
             >
               <ul>
                 {navigation.map(({ id, label }) => (
@@ -53,118 +61,172 @@ function App() {
       </header>
 
       <main id="main-content" tabIndex={-1}>
-        <section
-          className="section location-section"
-          id="location"
-          aria-labelledby="location-title"
-        >
+        <section className="section hero-section" id="home" aria-labelledby="hero-title">
           <div className="content-width">
-            <p className="eyebrow">Two people. One extremely good pun.</p>
-            <h1>Clem + Tina = Clementina</h1>
+            <p className="eyebrow">15 Maggio 2027</p>
+            <h1 id="hero-title">Valentina &amp; Clément</h1>
             <p className="hero-copy">
-              In Italian, a clementina is a mandarin. In our case, it’s two
-              people, one wedding, and a citrus pun with excellent commitment.
-            </p>
-            <article className="detail-card location-card">
-              <p className="eyebrow">Location</p>
-              <h2 id="location-title">Villa Clementina (working title)</h2>
-              <p className="section-copy">123 Via TBD, Somewhere Italy-ish</p>
-              <p className="fixture-note">
-                Fixture alert: this is a fake address, not a destination. The
-                real venue is still being peeled into place.
-              </p>
-            </article>
-          </div>
-        </section>
-
-        <section className="section stay-section" id="stay" aria-labelledby="stay-title">
-          <div className="content-width">
-            <div className="section-heading">
-              <p className="eyebrow">01 / Stay</p>
-              <h2 id="stay-title">Rest up. The dance floor awaits.</h2>
-              <p className="section-copy">
-                Our lodging fixture is The Grand Tangerine: excellent imaginary
-                pillows, a minibar guarded by one suspicious orange.
-              </p>
-            </div>
-            <p className="fixture-note">
-              Hotel details and room blocks are TBD. Please don’t book anything
-              based on this citrus-based fiction.
+              Non potevamo perdere l'occasione di celebrare e festeggiare
+              assieme a voi la nostra unione. Abbiamo già detto «Sì» il 19
+              Settembre 2026, ma niente ci impedisce di ripeterlo circondati
+              dalle persone che più amiamo. Per questo...
             </p>
           </div>
         </section>
 
         <section
-          className="section directions-section"
-          id="directions"
-          aria-labelledby="directions-title"
+          className="section invite-section"
+          id="invito"
+          aria-labelledby="invite-title"
         >
           <div className="content-width">
-            <div className="section-heading">
-              <p className="eyebrow">02 / Directions</p>
-              <h2 id="directions-title">We’ll point you the right way. Eventually.</h2>
-              <p className="section-copy">
-                For now, follow your heart, then turn left at the imaginary
-                orange grove. If your GPS says “Sicily,” you may have committed
-                a little too hard to the theme.
-              </p>
+            <h2 id="invite-title">
+              Siamo felici di invitarti al nostro secondo matrimonio
+            </h2>
+            <p className="invite-names">Valentina &amp; Clement</p>
+            <p className="invite-date">Sabato 15 Maggio 2027</p>
+            <p className="invite-time">Ore [???]</p>
+            <div className="action-row">
+              <a className="btn" href="#programma">
+                Cerimonia
+              </a>
+              <a className="btn" href="#dettagli">
+                Location
+              </a>
             </div>
-            <p className="fixture-note">
-              Real address, map, and travel tips will appear once the venue is
-              confirmed. No need to navigate by fruit just yet.
-            </p>
           </div>
         </section>
 
         <section className="section rsvp-section" id="rsvp" aria-labelledby="rsvp-title">
           <div className="content-width">
             <div className="section-heading">
-              <p className="eyebrow">03 / RSVP</p>
-              <h2 id="rsvp-title">Can you make it? Our mandarin committee wants to know.</h2>
+              <p className="eyebrow">RSVP</p>
+              <h2 id="rsvp-title">Parteciperai?</h2>
               <p className="section-copy">
-                Fixture replies, pending an actual date and a working form:
+                È gradita gentile conferma entro il [???]. Clicca{' '}
+                <a className="inline-link" href="#rsvp">
+                  qui
+                </a>{' '}
+                per confermare la tua presenza.
               </p>
             </div>
-            <ul className="reply-fixtures">
-              <li>Yes! Save me a seat near the cake.</li>
-              <li>Sorry, I’m a lemon and must stay home.</li>
-            </ul>
-            <p className="fixture-note">
-              These are jokes, not buttons. The real RSVP form is still being
-              squeezed into shape.
+          </div>
+        </section>
+
+        <section
+          className="section programme-section"
+          id="programma"
+          aria-labelledby="programme-title"
+        >
+          <div className="content-width">
+            <div className="section-heading">
+              <p className="eyebrow">Programma</p>
+              <h2 id="programme-title">Programma della giornata</h2>
+            </div>
+            <ol className="timeline">
+              {programme.map(({ time, title }) => (
+                <li key={title}>
+                  <span className="timeline-time">{time}</span>
+                  <span className="timeline-title">{title}</span>
+                </li>
+              ))}
+            </ol>
+            <p className="note">
+              <strong>NO DRESS CODE</strong>
+            </p>
+            <p className="note">
+              P.S. Se avete scarpe da ginnastica e un cambio sportivo,
+              portatelo.
             </p>
           </div>
         </section>
 
-        <section className="section photos-section" id="photos" aria-labelledby="photos-title">
+        <section className="section gift-section" id="regalo" aria-labelledby="gift-title">
           <div className="content-width">
             <div className="section-heading">
-              <p className="eyebrow">04 / Photo upload</p>
-              <h2 id="photos-title">Bring on the blurry dance-floor evidence.</h2>
+              <p className="eyebrow">Regalo</p>
+              <h2 id="gift-title">Un pensiero per il nostro futuro</h2>
               <p className="section-copy">
-                We promise to treasure every photo, even the ones taken while
-                enthusiastically singing directly into the camera.
+                La vostra gioia nel festeggiare con noi è il regalo più
+                prezioso. Per chi volesse comunque contribuire al nostro
+                futuro, ecco un modo per farlo:
+              </p>
+            </div>
+            <details className="gift-details">
+              <summary>Mostra le coordinate</summary>
+              <p>[???]</p>
+            </details>
+          </div>
+        </section>
+
+        <section className="section photos-section" id="foto" aria-labelledby="photos-title">
+          <div className="content-width">
+            <div className="section-heading">
+              <p className="eyebrow">Foto</p>
+              <h2 id="photos-title">Capture the love</h2>
+              <p className="section-copy">
+                Vorremmo poter rivivere questo meraviglioso giorno attraverso
+                i vostri occhi, conservando più ricordi possibili. Clicca
+                sulla macchinetta fotografica e condividi con noi i tuoi
+                scatti.
               </p>
             </div>
             <div className="upload-placeholder">
-              <span className="upload-icon" aria-hidden="true">📸</span>
-              <p className="upload-title">The album is still being peeled.</p>
-              <p className="fixture-note">
-                Photo uploads aren’t live yet. We’ll add the album once we pick
-                a place to keep all that evidence.
-              </p>
+              <a className="upload-icon" href="#foto" aria-label="Carica le tue foto">
+                📷
+              </a>
             </div>
+          </div>
+        </section>
+
+        <section
+          className="section details-section"
+          id="dettagli"
+          aria-labelledby="details-title"
+        >
+          <div className="content-width">
+            <div className="section-heading">
+              <p className="eyebrow">Dettagli</p>
+              <h2 id="details-title">Hotel [???]</h2>
+              <p className="section-copy">
+                Le vostre camere sono prenotate al [???] hotel per le notti del
+                Venerdì 14 e Sabato 15 Maggio. Per arrivi e/o partenze
+                anticipate potete contattare l'hotel al n° [???] o tramite
+                email [???], indicando la prenotazione «Mariaje Vale &amp;
+                Clem».
+              </p>
+              <div className="action-row">
+                <a className="btn" href="#dettagli">
+                  Guarda l'hotel
+                </a>
+              </div>
+            </div>
+            <div className="map-embed">[Embedded google maps]</div>
+          </div>
+        </section>
+
+        <section className="section thanks-section" aria-labelledby="thanks-title">
+          <div className="content-width">
+            <h2 id="thanks-title">Grazie di cuore!</h2>
+            <p className="section-copy">
+              Avervi accanto in questo giorno è per noi il dono più grande.
+              Grazie per l'affetto con cui ci accompagnate da sempre, per le
+              risate, i consigli e le spalle su cui ci siamo appoggiati; non
+              vediamo l'ora di festeggiare con voi il primo giorno del resto
+              della nostra vita.
+            </p>
+            <p className="thanks-signature">Vale &amp; Clém</p>
           </div>
         </section>
       </main>
 
       <footer className="site-footer">
         <div className="content-width footer-content">
-          <a className="brand footer-brand" href="#location">
+          <a className="brand footer-brand" href="#home">
             Clementina <span aria-hidden="true">🍊</span>
           </a>
-          <a className="back-to-top" href="#location">
-            Back to the peel ↑
+          <a className="back-to-top" href="#home">
+            Torna su ↑
           </a>
         </div>
       </footer>
