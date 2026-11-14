@@ -35,16 +35,11 @@
   width: max-content;
   min-height: 2.75rem;
   align-items: center;
-  gap: 0.3rem;
   font-size: clamp(0.95rem, 3.5vw, 1.2rem);
   font-weight: 750;
   letter-spacing: -0.04em;
   text-decoration: none;
   white-space: nowrap;
-}
-
-.brand span {
-  font-size: 1.1rem;
 }
 
 .site-menu {

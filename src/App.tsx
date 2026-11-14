@@ -1,10 +1,11 @@
+import { useEffect, useRef } from 'react'
 import './App.css'
 
 const GOOGLE_URL = 'https://google.it'
 
 const navigation = [
-  { id: 'programma', label: 'Programma' },
   { id: 'rsvp', label: 'RSVP' },
+  { id: 'programma', label: 'Programma' },
   { id: 'regalo', label: 'Regalo' },
   { id: 'foto', label: 'Foto' },
   { id: 'dettagli', label: 'Dettagli' },
@@ -35,6 +36,20 @@ function highlightPlaceholders(text: string) {
 }
 
 function App() {
+  const menuRef = useRef<HTMLDetailsElement>(null)
+
+  useEffect(() => {
+    function closeMenuOnOutsideClick(event: MouseEvent) {
+      const menu = menuRef.current
+      if (menu?.open && !menu.contains(event.target as Node)) {
+        menu.removeAttribute('open')
+      }
+    }
+
+    document.addEventListener('click', closeMenuOnOutsideClick)
+    return () => document.removeEventListener('click', closeMenuOnOutsideClick)
+  }, [])
+
   return (
     <>
       <a className="skip-link" href="#main-content">
@@ -43,9 +58,9 @@ function App() {
       <header className="site-header">
         <div className="header-bar content-width">
           <a className="brand" href="#home">
-            Valentina &amp; Clément <span aria-hidden="true">🤍</span>
+            Valentina &amp; Clément
           </a>
-          <details className="site-menu">
+          <details className="site-menu" ref={menuRef}>
             <summary className="menu-toggle" aria-controls="primary-navigation">
               <span className="hamburger-icon" aria-hidden="true">
                 <span />
@@ -253,7 +268,7 @@ function App() {
       <footer className="site-footer">
         <div className="content-width footer-content">
           <a className="brand footer-brand" href="#home">
-            Valentina &amp; Clément <span aria-hidden="true">🤍</span>
+            Valentina &amp; Clément
           </a>
           <a className="back-to-top" href="#home">
             Torna su ↑
