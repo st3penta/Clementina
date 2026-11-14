@@ -1,5 +1,7 @@
 import './App.css'
 
+const GOOGLE_URL = 'https://google.it'
+
 const navigation = [
   { id: 'programma', label: 'Programma' },
   { id: 'rsvp', label: 'RSVP' },
@@ -16,6 +18,22 @@ const programme = [
   { time: 'Ore [???]', title: 'Party' },
 ]
 
+const CAHORS_MAP =
+  'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d182262.74161990054!2d1.2742041572609408!3d44.45663748259766!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12ac8957547d14fb%3A0x406f69c2f3fcea0!2s46000%20Cahors%2C%20Francia!5e0!3m2!1sit!2sit!4v1794672179521!5m2!1sit!2sit'
+
+/** Wraps [???] placeholders in a highlighted <mark> so they are impossible to miss. */
+function highlightPlaceholders(text: string) {
+  return text.split(/(\[\?\?\?\])/g).map((part, index) =>
+    part === '[???]' ? (
+      <mark className="placeholder" key={index}>
+        {part}
+      </mark>
+    ) : (
+      part
+    ),
+  )
+}
+
 function App() {
   return (
     <>
@@ -25,7 +43,7 @@ function App() {
       <header className="site-header">
         <div className="header-bar content-width">
           <a className="brand" href="#home">
-            Clementina <span aria-hidden="true">🍊</span>
+            Valentina &amp; Clément <span aria-hidden="true">🍊</span>
           </a>
           <details className="site-menu">
             <summary className="menu-toggle" aria-controls="primary-navigation">
@@ -85,7 +103,7 @@ function App() {
             </h2>
             <p className="invite-names">Valentina &amp; Clement</p>
             <p className="invite-date">Sabato 15 Maggio 2027</p>
-            <p className="invite-time">Ore [???]</p>
+            <p className="invite-time">{highlightPlaceholders('Ore [???]')}</p>
             <div className="action-row">
               <a className="btn" href="#programma">
                 Cerimonia
@@ -100,11 +118,13 @@ function App() {
         <section className="section rsvp-section" id="rsvp" aria-labelledby="rsvp-title">
           <div className="content-width">
             <div className="section-heading">
-              <p className="eyebrow">RSVP</p>
               <h2 id="rsvp-title">Parteciperai?</h2>
               <p className="section-copy">
-                È gradita gentile conferma entro il [???]. Clicca{' '}
-                <a className="inline-link" href="#rsvp">
+                {highlightPlaceholders(
+                  'È gradita gentile conferma entro il [???].',
+                )}{' '}
+                Clicca{' '}
+                <a className="inline-link" href={GOOGLE_URL}>
                   qui
                 </a>{' '}
                 per confermare la tua presenza.
@@ -120,13 +140,12 @@ function App() {
         >
           <div className="content-width">
             <div className="section-heading">
-              <p className="eyebrow">Programma</p>
               <h2 id="programme-title">Programma della giornata</h2>
             </div>
             <ol className="timeline">
               {programme.map(({ time, title }) => (
                 <li key={title}>
-                  <span className="timeline-time">{time}</span>
+                  <span className="timeline-time">{highlightPlaceholders(time)}</span>
                   <span className="timeline-title">{title}</span>
                 </li>
               ))}
@@ -144,7 +163,6 @@ function App() {
         <section className="section gift-section" id="regalo" aria-labelledby="gift-title">
           <div className="content-width">
             <div className="section-heading">
-              <p className="eyebrow">Regalo</p>
               <h2 id="gift-title">Un pensiero per il nostro futuro</h2>
               <p className="section-copy">
                 La vostra gioia nel festeggiare con noi è il regalo più
@@ -154,7 +172,12 @@ function App() {
             </div>
             <details className="gift-details">
               <summary>Mostra le coordinate</summary>
-              <p>[???]</p>
+              <dl className="bank-details">
+                <dt>IBAN</dt>
+                <dd>{highlightPlaceholders('[???]')}</dd>
+                <dt>Intestatario</dt>
+                <dd>{highlightPlaceholders('[???]')}</dd>
+              </dl>
             </details>
           </div>
         </section>
@@ -162,7 +185,6 @@ function App() {
         <section className="section photos-section" id="foto" aria-labelledby="photos-title">
           <div className="content-width">
             <div className="section-heading">
-              <p className="eyebrow">Foto</p>
               <h2 id="photos-title">Capture the love</h2>
               <p className="section-copy">
                 Vorremmo poter rivivere questo meraviglioso giorno attraverso
@@ -172,7 +194,11 @@ function App() {
               </p>
             </div>
             <div className="upload-placeholder">
-              <a className="upload-icon" href="#foto" aria-label="Carica le tue foto">
+              <a
+                className="upload-icon"
+                href={GOOGLE_URL}
+                aria-label="Carica le tue foto"
+              >
                 📷
               </a>
             </div>
@@ -186,22 +212,26 @@ function App() {
         >
           <div className="content-width">
             <div className="section-heading">
-              <p className="eyebrow">Dettagli</p>
-              <h2 id="details-title">Hotel [???]</h2>
+              <h2 id="details-title">{highlightPlaceholders('Hotel [???]')}</h2>
               <p className="section-copy">
-                Le vostre camere sono prenotate al [???] hotel per le notti del
-                Venerdì 14 e Sabato 15 Maggio. Per arrivi e/o partenze
-                anticipate potete contattare l'hotel al n° [???] o tramite
-                email [???], indicando la prenotazione «Mariaje Vale &amp;
-                Clem».
+                {highlightPlaceholders(
+                  'Le vostre camere sono prenotate al [???] hotel per le notti del Venerdì 14 e Sabato 15 Maggio. Per arrivi e/o partenze anticipate potete contattare l\u2019hotel al n° [???] o tramite email [???], indicando la prenotazione «Mariaje Vale & Clem».',
+                )}
               </p>
               <div className="action-row">
-                <a className="btn" href="#dettagli">
+                <a className="btn" href={GOOGLE_URL}>
                   Guarda l'hotel
                 </a>
               </div>
             </div>
-            <div className="map-embed">[Embedded google maps]</div>
+            <iframe
+              className="map-embed"
+              src={CAHORS_MAP}
+              title="Mappa di Cahors, Francia"
+              loading="lazy"
+              allowFullScreen
+              referrerPolicy="strict-origin-when-cross-origin"
+            />
           </div>
         </section>
 
@@ -223,7 +253,7 @@ function App() {
       <footer className="site-footer">
         <div className="content-width footer-content">
           <a className="brand footer-brand" href="#home">
-            Clementina <span aria-hidden="true">🍊</span>
+            Valentina &amp; Clément <span aria-hidden="true">🍊</span>
           </a>
           <a className="back-to-top" href="#home">
             Torna su ↑
