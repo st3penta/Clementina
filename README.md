@@ -29,14 +29,34 @@ docker compose run --build --rm app npm run build
 
 Vite writes the production files to `dist/` in this project directory.
 
-## Deployment (Raspberry Pi)
+## Deployment
 
-The site is a set of static files: build locally (never on the Pi), copy
-`dist/` over, and serve it with a systemd unit running Python's built-in
-HTTP server. No extra packages needed (OSMC ships Python 3). Replace
-`<pi-ip>` and the user (`osmc` is the OSMC default) as needed.
+The site is a set of static files. Production is plain static hosting:
+build `dist/` and upload its contents to the web root of any host that
+serves files. Nothing on the server has to run code. There is no API, no
+server-rendered page and no client-side routing, so no rewrite or
+fallback rules are needed: every link is an in-page fragment or an
+external URL.
 
-One-time setup on the Pi — create
+```sh
+npm run build
+```
+
+Then copy the contents of `dist/` (not the directory itself) to the
+host's web root, using whatever that host gives you: an upload form,
+`rsync`, or a CLI. `dist/` is gitignored, so always build before
+uploading.
+
+### Local preview on a Raspberry Pi
+
+A Pi on the LAN is handy for checking the site on real phones. This is
+a development target, not the production one: build locally (never on
+the Pi), copy `dist/` over, and serve it with a systemd unit running
+Python's built-in HTTP server. No extra packages needed (OSMC ships
+Python 3). Replace `<pi-ip>` and the user (`osmc` is the OSMC default)
+as needed.
+
+One-time setup on the Pi, create
 `/etc/systemd/system/wedding-site.service`:
 
 ```ini
@@ -68,5 +88,4 @@ ssh osmc@<pi-ip> 'sudo rm -rf /var/www/wedding && sudo mv /tmp/wedding /var/www/
 ```
 
 The site is then at `http://<pi-ip>:8080`. The unit survives SSH logouts
-and reboots, and restarts automatically if it crashes. `dist/` is
-gitignored — always build before deploying.
+and reboots, and restarts automatically if it crashes.
