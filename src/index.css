@@ -8,16 +8,17 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
-  --color-background: #fdf8f6;
-  --color-surface: #fffdfc;
-  --color-ink: #43242e;
-  --color-muted: #7d5a66;
-  --color-accent: #c26a7a;
-  --color-accent-dark: #923d51;
-  --color-line: #eed7dc;
-  --color-highlight: #ffe9ee;
-  --color-rose-tint: #fae9ee;
-  --color-sage-tint: #e9efe7;
+  /* Official palette: titles #A80B29, text #310100, section backgrounds
+     alternating #FFCAD7 and #BDF3F9. */
+  --color-bg-1: #ffcad7;
+  --color-bg-2: #bdf3f9;
+  --color-accent: #a9182c;
+  --color-ink: #310100;
+  --color-accent-dark: color-mix(in srgb, var(--color-accent) 85%, black);
+  --color-background: #ffffff;
+  --color-surface: #ffffff;
+  --color-muted: rgb(49 1 0 / 78%);
+  --color-line: rgb(49 1 0 / 18%);
 }
 
 * {

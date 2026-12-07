@@ -1,7 +1,26 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import img1 from './assets/1.png'
+import img10 from './assets/10.png'
+import img13 from './assets/13.png'
+import img18 from './assets/18.png'
+import img19 from './assets/19.png'
+import img20 from './assets/20.png'
+import img22 from './assets/22.png'
+import logo from './assets/logo.svg'
 import './App.css'
 
+const galleryImages = Object.entries(
+  import.meta.glob<string>('./assets/galleria/*.png', {
+    eager: true,
+    import: 'default',
+  }),
+)
+  .sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true }))
+  .map(([, src]) => src)
+
 const GOOGLE_URL = 'https://google.it'
+const RSVP_URL =
+  'https://docs.google.com/forms/d/e/1FAIpQLSepTjLGPwHnQSWkIUgsRNQbT8sB2JCrIGefLEApC_u_dHW1rA/viewform?usp=sharing&ouid=115514990705059685431'
 
 const navigation = [
   { id: 'rsvp', label: 'RSVP' },
@@ -37,6 +56,14 @@ function highlightPlaceholders(text: string) {
 
 function App() {
   const menuRef = useRef<HTMLDetailsElement>(null)
+  const [photoIndex, setPhotoIndex] = useState(0)
+
+  function movePhoto(delta: number) {
+    setPhotoIndex(
+      (current) =>
+        (current + delta + galleryImages.length) % galleryImages.length,
+    )
+  }
 
   useEffect(() => {
     function closeMenuOnOutsideClick(event: MouseEvent) {
@@ -62,12 +89,7 @@ function App() {
           </a>
           <details className="site-menu" ref={menuRef}>
             <summary className="menu-toggle" aria-controls="primary-navigation">
-              <span className="hamburger-icon" aria-hidden="true">
-                <span />
-                <span />
-                <span />
-              </span>
-              <span>Menu</span>
+              Menu
             </summary>
             <nav
               className="site-nav"
@@ -97,7 +119,13 @@ function App() {
         <section className="section hero-section" id="home" aria-labelledby="hero-title">
           <div className="content-width">
             <p className="eyebrow">15 Maggio 2027</p>
-            <h1 id="hero-title">Valentina &amp; Clément</h1>
+            <h1 id="hero-title" className="hero-title">
+              <img
+                className="hero-logo"
+                src={logo}
+                alt="Valentina & Clément"
+              />
+            </h1>
             <p className="hero-copy">
               Non potevamo perdere l'occasione di celebrare e festeggiare
               assieme a voi la nostra unione. Abbiamo già detto «Sì» il 19
@@ -113,6 +141,7 @@ function App() {
           aria-labelledby="invite-title"
         >
           <div className="content-width">
+            <img className="section-image" src={img1} alt="" />
             <h2 id="invite-title">
               Siamo felici di invitarti al nostro secondo matrimonio
             </h2>
@@ -132,6 +161,7 @@ function App() {
 
         <section className="section rsvp-section" id="rsvp" aria-labelledby="rsvp-title">
           <div className="content-width">
+            <img className="section-image" src={img18} alt="" />
             <div className="section-heading">
               <h2 id="rsvp-title">Parteciperai?</h2>
               <p className="section-copy">
@@ -139,7 +169,12 @@ function App() {
                   'È gradita gentile conferma entro il [???].',
                 )}{' '}
                 Clicca{' '}
-                <a className="inline-link" href={GOOGLE_URL}>
+                <a
+                  className="inline-link"
+                  href={RSVP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   qui
                 </a>{' '}
                 per confermare la tua presenza.
@@ -154,6 +189,7 @@ function App() {
           aria-labelledby="programme-title"
         >
           <div className="content-width">
+            <img className="section-image" src={img19} alt="" />
             <div className="section-heading">
               <h2 id="programme-title">Programma della giornata</h2>
             </div>
@@ -177,6 +213,7 @@ function App() {
 
         <section className="section gift-section" id="regalo" aria-labelledby="gift-title">
           <div className="content-width">
+            <img className="section-image" src={img10} alt="" />
             <div className="section-heading">
               <h2 id="gift-title">Un pensiero per il nostro futuro</h2>
               <p className="section-copy">
@@ -199,6 +236,7 @@ function App() {
 
         <section className="section photos-section" id="foto" aria-labelledby="photos-title">
           <div className="content-width">
+            <img className="section-image" src={img13} alt="" />
             <div className="section-heading">
               <h2 id="photos-title">Capture the love</h2>
               <p className="section-copy">
@@ -221,11 +259,46 @@ function App() {
         </section>
 
         <section
+          className="section gallery-section"
+          id="galleria"
+          aria-labelledby="gallery-title"
+        >
+          <div className="content-width">
+            <h2 id="gallery-title">Galleria</h2>
+          </div>
+          <div className="carousel">
+            <button
+              className="carousel-arrow"
+              type="button"
+              onClick={() => movePhoto(-1)}
+              aria-label="Immagine precedente"
+            >
+              ‹
+            </button>
+            <img
+              className="carousel-image"
+              src={galleryImages[photoIndex]}
+              alt=""
+              decoding="async"
+            />
+            <button
+              className="carousel-arrow"
+              type="button"
+              onClick={() => movePhoto(1)}
+              aria-label="Immagine successiva"
+            >
+              ›
+            </button>
+          </div>
+        </section>
+
+        <section
           className="section details-section"
           id="dettagli"
           aria-labelledby="details-title"
         >
           <div className="content-width">
+            <img className="section-image" src={img20} alt="" />
             <div className="section-heading">
               <h2 id="details-title">{highlightPlaceholders('Hotel [???]')}</h2>
               <p className="section-copy">
@@ -252,6 +325,7 @@ function App() {
 
         <section className="section thanks-section" aria-labelledby="thanks-title">
           <div className="content-width">
+            <img className="section-image" src={img22} alt="" />
             <h2 id="thanks-title">Grazie di cuore!</h2>
             <p className="section-copy">
               Avervi accanto in questo giorno è per noi il dono più grande.
