@@ -51,7 +51,7 @@ uploading.
 
 `.github/workflows/deploy.yml` builds on every push to `main` and
 publishes `dist/` through the Pages deployment actions. Project sites are
-served from `/<repo>/`, so the workflow passes `PAGES_BASE=/Clementina/`
+served from `/<repo>/`, so the workflow passes `PAGES_BASE=/clementina/`
 to Vite; `vite.config.ts` reads that variable and falls back to `/` for
 local builds, a custom domain, or any host that serves the site at the
 root.
