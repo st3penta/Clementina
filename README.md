@@ -50,11 +50,11 @@ uploading.
 ### GitHub Pages
 
 `.github/workflows/deploy.yml` builds on every push to `main` and
-publishes `dist/` through the Pages deployment actions. Project sites are
-served from `/<repo>/`, so the workflow passes `PAGES_BASE=/clementina/`
-to Vite; `vite.config.ts` reads that variable and falls back to `/` for
-local builds, a custom domain, or any host that serves the site at the
-root.
+publishes `dist/` through the Pages deployment actions. The site is
+served from a custom domain, so the build uses the default `base` of `/`.
+If it is ever served from the project path `/<repo>/` instead (no custom
+domain), pass `PAGES_BASE=/<repo>/` to the build step; `vite.config.ts`
+reads that variable and falls back to `/`.
 
 One-time setup in the repository: **Settings → Pages → Source =
 GitHub Actions**. No branch or build command needs configuring there,
