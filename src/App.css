@@ -325,8 +325,11 @@
 .timeline {
   position: relative;
   margin: 2rem 0 0;
-  padding: 0 0 0 2.25rem;
+  padding: 0 0 0 1.5rem;
   list-style: none;
+  /* Desktop centres section text; keep the list left-aligned so the rail
+     stays next to the labels instead of floating at the block edge. */
+  text-align: left;
 }
 
 .timeline::before {
@@ -352,7 +355,7 @@
 .timeline li::before {
   position: absolute;
   top: 0.2rem;
-  left: -2.25rem;
+  left: -1.5rem;
   width: 0.9rem;
   height: 0.9rem;
   border: 2px solid var(--color-accent);
@@ -487,6 +490,7 @@
   }
 
   .timeline {
+    width: fit-content;
     max-width: 32rem;
     margin-inline: auto;
   }
