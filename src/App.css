@@ -124,7 +124,7 @@
 
 .hero-section {
   min-height: calc(78svh - 5.5rem);
-  background: var(--color-surface) url('./assets/hero.png') center / contain no-repeat;
+  background: var(--color-surface) url('./assets/hero.webp') center / contain no-repeat;
 }
 
 .eyebrow {

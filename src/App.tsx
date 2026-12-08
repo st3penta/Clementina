@@ -1,16 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
-import img1 from './assets/1.png'
-import img10 from './assets/10.png'
-import img13 from './assets/13.png'
-import img18 from './assets/18.png'
-import img19 from './assets/19.png'
-import img20 from './assets/20.png'
-import img22 from './assets/22.png'
+import img1 from './assets/1.webp'
+import img10 from './assets/10.webp'
+import img13 from './assets/13.webp'
+import img18 from './assets/18.webp'
+import img19 from './assets/19.webp'
+import img20 from './assets/20.webp'
+import img22 from './assets/22.webp'
 import logo from './assets/logo.svg'
 import './App.css'
 
 const galleryImages = Object.entries(
-  import.meta.glob<string>('./assets/galleria/*.png', {
+  import.meta.glob<string>('./assets/galleria/*.webp', {
     eager: true,
     import: 'default',
   }),
