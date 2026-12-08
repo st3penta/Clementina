@@ -47,6 +47,19 @@ host's web root, using whatever that host gives you: an upload form,
 `rsync`, or a CLI. `dist/` is gitignored, so always build before
 uploading.
 
+### GitHub Pages
+
+`.github/workflows/deploy.yml` builds on every push to `main` and
+publishes `dist/` through the Pages deployment actions. Project sites are
+served from `/<repo>/`, so the workflow passes `PAGES_BASE=/Clementina/`
+to Vite; `vite.config.ts` reads that variable and falls back to `/` for
+local builds, a custom domain, or any host that serves the site at the
+root.
+
+One-time setup in the repository: **Settings → Pages → Source =
+GitHub Actions**. No branch or build command needs configuring there,
+since the workflow supplies both.
+
 ### Local preview on a Raspberry Pi
 
 A Pi on the LAN is handy for checking the site on real phones. This is
