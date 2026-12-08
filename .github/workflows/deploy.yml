@@ -19,6 +19,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # SHA-256 repositories do not serve a fetch by raw object id, which is
+          # what checkout does by default, so fetch the branch ref instead.
+          ref: main
       - uses: actions/setup-node@v4
         with:
           node-version: 22
